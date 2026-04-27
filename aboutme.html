@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Portfolio</title>
+<link rel="stylesheet" type="text/css" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+.sub-menu{
+ border: 1px solid #ddd;
+ border-collapse: collapse;
+ width: 100%;
+ table-layout: fixed;
+ height: 12vh;
+ background-color: #FFF8DC;
+ position: fixed;
+ top: 12vh;
+ text-align: center;
+ z-index: 999;
+}
+.sub-menu a{
+ text-decoration: none;
+ color: #666;
+ font-size: 3vh;
+ letter-spacing: 2px;
+}
+.table-rows td{
+ border: 1px solid #eee;
+}
+.table-rows td:hover{
+ background-color: rgba(255, 182, 193, 0.3); 
+ border-radius: 10px;
+}
+.sections div{
+ min-height: 100vh;
+}
+.sections div:nth-child(1),
+.sections div:nth-child(2),
+.sections div:nth-child(3),
+.sections div:nth-child(4){
+ background: linear-gradient(to bottom, #FFF8DC, #FFFACD, #FFDAB9, #FFB6C1);
+}
+.sections{
+ margin-top: 26vh;
+}
+.about{
+ display: flex;
+ justify-content: space-between;
+ gap: 10%;
+ padding: 40px 8%;
+ align-items: center;
+ flex-wrap: wrap;
+}
+.about-text{
+ flex: 1;
+ color: #666;
+}
+.about-image{
+ flex: 1;
+ text-align: center;
+}
+.about-image img{
+ width: 75%;
+ border-radius: 10%;
+ box-shadow: 3px 10px 15px rgba(0,0,0,0.1);
+ margin-top: 12vh;
+}
+#latest, #birth, #educ, #ski{
+ scroll-margin-top: 24vh;
+}
+html{
+ scroll-behavior: smooth;
+}
+h1{
+ font-size: 8vh;
+ font-weight: bold;
+ color: #FFB6C1; 
+}
+p{
+ font-size: 2.2vh;
+ color: #555;
+}
+.calendar{
+ width: 85%;
+ margin: 60px auto;
+ border-collapse: collapse;
+ background-color: white;
+ border-radius: 15px;
+ overflow: hidden;
+ box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+ text-align: center;
+}
+.calendar th{
+ background: linear-gradient(to right, #FFDAB9, #FFB6C1);
+ color: #555;
+ padding: 15px;
+ font-size: 2.5vh;
+}
+.calendar td{
+ padding: 18px;
+ font-size: 2.3vh;
+ border: 1px solid #eee;
+}
+.calendar tr:nth-child(2),
+.calendar tr:nth-child(4),
+.calendar tr:nth-child(6){
+ background-color: #FFF5EE;
+}
+.calendar tr:nth-child(3),
+.calendar tr:nth-child(5){
+ background-color: #FFF0F5;
+}
+.calendar td:hover{
+ background-color: #FFE4E1;
+ cursor: pointer;
+ font-weight: 600;
+}
+.bday{
+ background-color: #FFB6C1 !important;
+ color: white;
+ font-weight: bold;
+ border-radius: 50%;
+}
+#birth h1{
+ text-align: center;
+ font-size: 7vh;
+ color: #FFB6C1;
+}
+.carousel-inner{
+ min-height: 450px;
+}
+.carousel-item{
+ text-align: center;
+}
+.carousel-item a{
+ display: inline-block;
+ width: 100%;
+}
+.carousel-item img{
+ width: 60%;
+ max-height: 300px;
+ object-fit: cover;
+ border: 2px solid #ddd;
+ border-radius: 12px;
+ transition: 0.3s;
+}
+.carousel-item img:hover{
+ transform: scale(1.05);
+ box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.carousel-control-prev-icon,
+.carousel-control-next-icon{
+ background-color: #FFB6C1;
+ border-radius: 50%;
+ padding: 15px;
+}
+#educ{
+ position: relative;
+ z-index: 1;
+}
+.skills-container{
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: center;
+ gap: 20px;
+ padding: 20px;
+}
+.skill-card{
+ width: 250px;
+ background: white;
+ border-radius: 10px;
+ box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+ text-align: center;
+ padding: 15px;
+}
+.skill-card img{
+ width: 100%;
+ border-radius: 10px;
+ margin-bottom: 10px;
+}
+
+.carousel {
+    position: relative;
+    max-width: 500px;
+    width: 100%;
+    margin: auto;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.carousel-item {
+    display: none;
+}
+
+.carousel-item.active {
+    display: block;
+}
+
+.carousel-item img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.carousel-buttons {
+    margin-top: 15px;
+}
+
+.carousel-buttons button {
+    padding: 8px 15px;
+    border: none;
+    background: #38bdf8;
+    cursor: pointer;
+    margin: 5px;
+    border-radius: 5px;
+}
+
+.carousel-buttons button:hover {
+    background: #0ea5e9;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<ul class="main-nav">
+<li><a href="index.html">MY PORTFOLIO</a></li>
+<li><a href="index.html"><img src="pic1.jpg"></a></li>
+<li><a href="index.html">HOME</a></li>
+<li><a href="aboutme.html">ABOUT ME</a></li>
+<li><a href="contacts.html">CONTACT</a></li>
+<li><a href="profile.html">PROFILE</a></li>
+</ul>
+</header>
+
+<table class="sub-menu">
+<tr class="table-rows">
+<td><a href="#latest">LATEST UPDATES</a></td>
+<td><a href="#birth">BIRTHDAY</a></td>
+<td><a href="#educ">EDUCATIONAL BACKGROUND</a></td>
+<td><a href="#ski">SKILLS</a></td>
+</tr>
+</table>
+
+<div class="sections">
+
+<div id="latest" class="about">
+<section class="about-text">
+<h1>SO who am I?</h1>
+<p>Hi! I'm Bernalyn Perdido, I'm a college student currently taking Bachelor of Science in Information Technology.</p>
+<p>During free time, I like relaxing, watching movies and browsing the internet.</p>
+</section>
+<section class="about-image">
+<img src="pic1.jpg">
+</section>
+</div>
+
+<div id="birth">
+<h1>August 2002</h1>
+<table class="calendar">
+<tr>
+<th>SUN</th><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th>
+</tr>
+<tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><td>11</td><td>12</td><td>13</td><td>14</td><td class="bday">15</td><td>16</td><td>17</td></tr>
+<tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+<tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+</table>
+</div>
+
+<div id="education" class="section">
+    <div class="carousel">
+        
+        <div class="carousel-item active">
+            <h3>Elementary School</h3>
+            <a href="Elem.html" target="_blank">
+                <img src="Elem.jpg" alt="">
+            </a>
+            <p>Palungcada Elementary School</p>
+        </div>
+
+        <div class="carousel-item">
+            <h3>High School</h3>
+            <a href="sec.html" target="_blank">
+                <img src="sec.jpg" alt="">
+            </a>
+            <p>Bacsay National High School</p>
+        </div>
+
+        <div class="carousel-item">
+            <h3>College</h3>
+            <a href="college.html" target="_blank">
+                <img src="college.jpg" alt="">
+            </a>
+            <p>Apayao State College</p>
+        </div>
+
+        <div class="carousel-buttons">
+            <button onclick="prevSlide()">Prev</button>
+            <button onclick="nextSlide()">Next</button>
+        </div>
+
+    </div>
+</div>
+
+
+<div id="ski">
+<h1 style="text-align:center;">My Skills</h1>
+
+<div class="skills-container">
+
+<div class="skill-card">
+<img src="cooking.jpg">
+<h4>Cooking Skills</h4>
+<p>The ability to prepare and cook food properly and safely.</p>
+</div>
+
+<div class="skill-card">
+<img src="fishing.jpg">
+<h4>Fishing Skills</h4>
+<p>The ability to catch fish using the right tools, techniques and patience.</p>
+</div>
+
+<div class="skill-card">
+<img src="farming.jpg">
+<h4>Farming Skills</h4>
+<p>The ability to grow crops and take care of plants or animals for food or livelihood.</p>
+</div>
+
+<div class="skill-card">
+<img src="swim.jpg">
+<h4>Swimming Skills</h4>
+<p>The ability to move through water safely and efficiently using proper techniques.</p>
+</div>
+
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
